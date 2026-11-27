@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<title>MeshVideo</title>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="dot" id="status-dot"></span>
+    <h1>MeshVideo</h1>
+  </div>
+  <span class="badge" id="node-id">…</span>
+</header>
+
+<main>
+
+  <section class="panel hero">
+    <div class="hero-row">
+      <div>
+        <div class="hero-num" id="peer-count">0</div>
+        <div class="hero-lbl">узлов найдено</div>
+      </div>
+      <div>
+        <div class="hero-num" id="chan-count">0</div>
+        <div class="hero-lbl">каналов активно</div>
+      </div>
+      <div>
+        <div class="hero-num" id="stats-rx">0</div>
+        <div class="hero-lbl">пакетов принято</div>
+      </div>
+    </div>
+    <div id="auto-status" class="auto-status">Инициализация среды…</div>
+  </section>
+
+  <section class="panel">
+    <h2>Каналы поиска соседей</h2>
+    <div id="channels-list" class="channels"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Узлы</h2>
+    <div id="peers-list" class="peers"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Видеотрансляция</h2>
+    <div class="videos">
+      <video id="local-video" autoplay muted playsinline></video>
+      <canvas id="remote-canvas"></canvas>
+    </div>
+    <div class="row">
+      <button id="start-video">Транслировать</button>
+      <button id="stop-video" disabled>Стоп</button>
+    </div>
+    <div id="mp-stats" class="stats"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Сеть</h2>
+    <div id="net-info" class="grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Меш-сообщение</h2>
+    <input id="msg-input" placeholder="Текст в меш…">
+    <button id="send-msg">Отправить</button>
+    <div id="log" class="log"></div>
+  </section>
+
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

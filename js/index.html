@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<title>MeshVideo</title>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="dot" id="status-dot"></span>
+    <h1>MeshVideo</h1>
+  </div>
+  <span class="badge" id="node-id">…</span>
+</header>
+
+<main>
+
+  <section class="panel hero">
+    <div class="hero-row">
+      <div>
+        <div class="hero-num" id="peer-count">0</div>
+        <div class="hero-lbl">узлов</div>
+      </div>
+      <div>
+        <div class="hero-num" id="chan-count">0</div>
+        <div class="hero-lbl">каналов</div>
+      </div>
+      <div>
+        <div class="hero-num" id="stats-rx">0</div>
+        <div class="hero-lbl">пакетов</div>
+      </div>
+    </div>
+    <div id="auto-status" class="auto-status">Инициализация…</div>
+  </section>
+
+  <!-- ПРЯМОЕ ПОДКЛЮЧЕНИЕ: LAN / P2P без интернета -->
+  <section class="panel">
+    <h2>Прямое подключение (LAN / P2P)</h2>
+    <p class="hint">Работает в одной локальной сети или через любой канал — без интернета и трекеров.</p>
+    <div class="row">
+      <button id="pair-offer">Создать приглашение</button>
+      <button id="pair-accept">Принять</button>
+    </div>
+    <textarea id="pair-payload" placeholder="Вставь приглашение сюда или скопируй своё…" rows="3"></textarea>
+    <div class="row">
+      <button id="pair-copy" class="small">Скопировать</button>
+      <button id="pair-scan" class="small">Сканировать QR</button>
+      <button id="pair-show" class="small">Показать QR</button>
+    </div>
+    <div id="pair-qr" class="qr-box"></div>
+    <video id="pair-video" playsinline muted style="display:none"></video>
+    <div id="pair-status" class="dim small"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Каналы</h2>
+    <div id="channels-list" class="channels"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Узлы</h2>
+    <div id="peers-list" class="peers"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Режим видео</h2>
+    <div class="mode-group" id="mode-group">
+      <button class="mode-btn" data-mode="latency">Минимальная задержка</button>
+      <button class="mode-btn active" data-mode="balanced">Баланс</button>
+      <button class="mode-btn" data-mode="quality">Качество</button>
+    </div>
+    <div class="videos">
+      <video id="local-video" autoplay muted playsinline></video>
+      <canvas id="remote-canvas"></canvas>
+    </div>
+    <div class="row">
+      <button id="start-video">Транслировать</button>
+      <button id="stop-video" disabled>Стоп</button>
+    </div>
+    <div id="mp-stats" class="stats"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Резервные каналы</h2>
+    <label class="toggle">
+      <input type="checkbox" id="trackers-toggle">
+      <span>Публичные P2P-трекеры (WebTorrent). Медленнее и менее приватно. Только когда нет своих путей.</span>
+    </label>
+    <div id="tracker-status" class="dim small">отключено</div>
+  </section>
+
+  <section class="panel">
+    <h2>Сеть</h2>
+    <div id="net-info" class="grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Меш-сообщение</h2>
+    <input id="msg-input" placeholder="Текст в меш…">
+    <button id="send-msg">Отправить</button>
+    <div id="log" class="log"></div>
+  </section>
+
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
